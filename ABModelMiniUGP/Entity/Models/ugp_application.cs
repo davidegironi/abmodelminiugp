@@ -1,4 +1,3 @@
-#if !NETFRAMEWORK
 using System.Collections.Generic;
 
 namespace AB.ModelMini.UGP.Entity
@@ -15,4 +14,3 @@ namespace AB.ModelMini.UGP.Entity
         public virtual ICollection<ugp_module> ugp_modules { get; set; }
     }
 }
-#endif

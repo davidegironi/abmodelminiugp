@@ -1,4 +1,3 @@
-#if !NETFRAMEWORK
 namespace AB.ModelMini.UGP.Entity
 {
     public partial class ugp_groups2group
@@ -10,4 +9,3 @@ namespace AB.ModelMini.UGP.Entity
         public virtual ugp_group ugp_group1 { get; set; }
     }
 }
-#endif

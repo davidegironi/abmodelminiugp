@@ -1,4 +1,3 @@
-#if !NETFRAMEWORK
 using System.Collections.Generic;
 
 namespace AB.ModelMini.UGP.Entity
@@ -21,4 +20,3 @@ namespace AB.ModelMini.UGP.Entity
         public virtual ICollection<ugp_users2group> ugp_users2groups { get; set; }
     }
 }
-#endif

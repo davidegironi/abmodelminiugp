@@ -1,20 +1,11 @@
-#if !NETFRAMEWORK
 using Microsoft.EntityFrameworkCore;
-using System.Configuration;
 
 namespace AB.ModelMini.UGP.Entity
 {
-    public class DataClasses_ugpDataContext : DbContext
+    public partial class DataClasses_ugpDataContext : DbContext
     {
-        private readonly string _connectionString;
-
         public DataClasses_ugpDataContext()
         {
-        }
-
-        public DataClasses_ugpDataContext(string connectionString)
-        {
-            _connectionString = connectionString;
         }
 
         public DataClasses_ugpDataContext(DbContextOptions<DataClasses_ugpDataContext> options)
@@ -31,16 +22,6 @@ namespace AB.ModelMini.UGP.Entity
         public virtual DbSet<ugp_permissionsmember> ugp_permissionsmembers { get; set; }
         public virtual DbSet<ugp_user> ugp_users { get; set; }
         public virtual DbSet<ugp_users2group> ugp_users2groups { get; set; }
-
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
-                var configuredConnectionString = ConfigurationManager.ConnectionStrings["abs_ugpConnectionString"]?.ConnectionString
-                    ?? ConfigurationManager.AppSettings["abs_ugpConnectionString"];
-                optionsBuilder.UseSqlServer(_connectionString ?? configuredConnectionString);
-            }
-        }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -159,8 +140,9 @@ namespace AB.ModelMini.UGP.Entity
                     .OnDelete(DeleteBehavior.ClientSetNull);
             });
 
-            base.OnModelCreating(modelBuilder);
+            OnModelCreatingPartial(modelBuilder);
         }
+
+        partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
     }
 }
-#endif

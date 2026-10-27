@@ -1,4 +1,3 @@
-#if !NETFRAMEWORK
 namespace AB.ModelMini.UGP.Entity
 {
     public partial class ugp_permissionsmember
@@ -15,4 +14,3 @@ namespace AB.ModelMini.UGP.Entity
         public virtual ugp_user ugp_user { get; set; }
     }
 }
-#endif
