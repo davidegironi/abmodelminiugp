@@ -42,6 +42,14 @@
     </None>
     <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32227.1" />
   </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1'">
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="5.0.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.32" />
+  </ItemGroup>
   <ItemGroup>
     <None Update="App.Debug.config">
       <DependentUpon>App.config</DependentUpon>
@@ -60,6 +68,8 @@
     <TransformXml Source="App.config" Destination="$(IntermediateOutputPath)$(TargetFileName).config" Transform="App.$(Configuration).config" />
   </Target>
   <ItemGroup>
+    <Compile Remove="Entity\DataClasses_ugp.designer.cs" Condition="'$(TargetFramework)' != 'net472'" />
+    <Compile Remove="Entity\Context\DataClasses_ugpDataContext.cs;Entity\Models\*.cs" Condition="'$(TargetFramework)' == 'net472'" />
     <Compile Update="Entity\DataClasses_ugp.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
