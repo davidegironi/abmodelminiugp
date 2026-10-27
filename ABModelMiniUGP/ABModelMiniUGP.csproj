@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
   <PropertyGroup>
-    <TargetFrameworks>net472</TargetFrameworks>
+    <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <RootNamespace>AB.ModelMini.UGP</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <Version>1.1.30307.0</Version>
@@ -40,6 +40,7 @@
       <PackagePath>
       </PackagePath>
     </None>
+    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32227.1" />
   </ItemGroup>
   <ItemGroup>
     <None Update="App.Debug.config">
@@ -91,8 +92,5 @@
     <None Include="Entity\DataClasses_ugp.dbml.layout">
       <DependentUpon>DataClasses_ugp.dbml</DependentUpon>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32227.1" />
   </ItemGroup>
 </Project>
