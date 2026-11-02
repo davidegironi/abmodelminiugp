@@ -1,13 +1,13 @@
-﻿<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
+<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
   <PropertyGroup>
     <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <LangVersion>8.0</LangVersion>
     <RootNamespace>AB.ModelMini.UGP</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.1.30307.0</Version>
-    <AssemblyVersion>1.1.30307.0</AssemblyVersion>
-    <FileVersion>1.1.30307.0</FileVersion>
-    <PackageVersion>1.1.30307.0</PackageVersion>
+    <Version>1.1.32302.1</Version>
+    <AssemblyVersion>1.1.32302.1</AssemblyVersion>
+    <FileVersion>1.1.32302.1</FileVersion>
+    <PackageVersion>1.1.32302.1</PackageVersion>
     <AssemblyTitle>ABModelMiniUGP</AssemblyTitle>
     <Title>Mini User Group Permission model</Title>
     <Product>Mini User Group Permission model</Product>
@@ -41,7 +41,7 @@
       <PackagePath>
       </PackagePath>
     </None>
-    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32227.1" />
+    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32302.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
@@ -84,17 +84,4 @@
     </ItemGroup>
     <TransformXml Source="App.config" Destination="$(IntermediateOutputPath)$(TargetFileName).config" Transform="App.$(Configuration).config" />
   </Target>
-  <ItemGroup>
-    <Compile Update="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-      <DependentUpon>Settings.settings</DependentUpon>
-    </Compile>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
 </Project>

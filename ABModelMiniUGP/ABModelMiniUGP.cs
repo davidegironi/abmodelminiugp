@@ -6,7 +6,7 @@
 #endregion
 
 using AB.LinqData.Model;
-using AB.ModelMini.UGP.Entity;
+using AB.ModelMini.UGP.Entity.Context;
 using System;
 
 namespace AB.ModelMini.UGP
@@ -30,7 +30,7 @@ namespace AB.ModelMini.UGP
         /// <param name="connectionString"></param>
         public ABModelMiniUGP(string connectionString)
         {
-            Type contextType = typeof(DataClasses_ugpDataContext);
+            Type contextType = typeof(abs_ugpEntitiesContext);
             object[] contextParameters = new object[] { connectionString };
 
             Initialize(contextType, contextParameters);

@@ -6,11 +6,11 @@
 #endregion
 
 using AB.LinqData.Model;
-using AB.ModelMini.UGP.Entity;
+using AB.ModelMini.UGP.Entity.Models;
 
 namespace AB.ModelMini.UGP
 {
-    public class UsersExtraAttributesRepository : GenericLinqDataRepository<ugp_usersextraattribute, ABModelMiniUGP>
+    public class UsersExtraAttributesRepository : GenericLinqDataRepository<ugp_usersextraattributes, ABModelMiniUGP>
     {
         public UsersExtraAttributesRepository() : base() { }
     }

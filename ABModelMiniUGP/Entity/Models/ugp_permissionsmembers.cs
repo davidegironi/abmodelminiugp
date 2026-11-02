@@ -1,6 +1,11 @@
-namespace AB.ModelMini.UGP.Entity
+﻿using System;
+using System.Collections.Generic;
+
+#nullable disable
+
+namespace AB.ModelMini.UGP.Entity.Models
 {
-    public partial class ugp_permissionsmember
+    public partial class ugp_permissionsmembers
     {
         public int permissionsmembers_id { get; set; }
         public int permissions_id { get; set; }
@@ -9,8 +14,9 @@ namespace AB.ModelMini.UGP.Entity
         public byte permissionsmembers_allowdeny { get; set; }
         public string permissionsmembers_notes { get; set; }
         public string permissionsmembers_logusername { get; set; }
-        public virtual ugp_group ugp_group { get; set; }
-        public virtual ugp_permission ugp_permission { get; set; }
-        public virtual ugp_user ugp_user { get; set; }
+
+        public virtual ugp_groups groups { get; set; }
+        public virtual ugp_permissions permissions { get; set; }
+        public virtual ugp_users users { get; set; }
     }
 }

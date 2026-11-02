@@ -1,30 +1,45 @@
 @echo off
-setlocal
-pushd "%~dp0"
+setlocal enabledelayedexpansion enableextensions
 
-if not exist config.update-dbmodel-secret.bat (
-  echo Missing Tools\config.update-dbmodel-secret.bat. Copy the example config and set CONFIGSTRINGSECRET.
-  popd
-  exit /b 1
+pushd "%~dp0" || exit /b 1
+
+rem Scaffold database to model
+rem Copyright (c) Davide Gironi, 2024
+
+rem Enviroment dependencies
+rem dotnet tool install --global dotnet-ef
+
+rem Project dependencies
+rem Microsoft.EntityFrameworkCore.SqlServer
+rem Microsoft.EntityFrameworkCore.Tools
+rem System.Configuration.ConfigurationManager
+
+rem load config
+if not exist config.update-dbmodel.bat goto :failure
+call config.update-dbmodel.bat
+
+rem scaffold database
+dotnet ef dbcontext scaffold "%CONFIGSTRING%" Microsoft.EntityFrameworkCore.SqlServer --project "%PROJECT%" %SCAFFOLDPARAMS% --no-onconfiguring --context %CONTEXT% --context-dir %CONTEXTDIR% --output-dir %OUTPUTDIR% --force --verbose
+if errorlevel 1 (
+  echo ERROR: database scaffolding failed; finalization was not run.
+  goto :failure
 )
-call config.update-dbmodel-secret.bat
-if not defined CONFIGSTRINGSECRET (
-  echo CONFIGSTRINGSECRET is not set.
-  popd
-  exit /b 1
+
+rem finalize scaffolded context and make named indexes compatible with each target
+echo Finalizing "%CONTEXTBASEDIR%\%CONTEXT%.cs"...
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0update-dbmodel-finalization.ps1" -ContextFile "%~dp0%CONTEXTBASEDIR%\%CONTEXT%.cs" -ConnectionStringName "%CONNECTIONSTRINGNAME%" -AdditionalOnConfiguringCode "%ADDITIONALONCONFIGURINGCODE%"
+if errorlevel 1 (
+  echo ERROR: database-model finalization failed.
+  goto :failure
 )
-
-rem Set TARGETFRAMEWORK=netcoreapp3.1 to scaffold with EF Core 5 instead of EF Core 8.
-if not defined TARGETFRAMEWORK set TARGETFRAMEWORK=net8.0
-set PROJECT=%~dp0..\ABModelMiniUGP.csproj
-
-dotnet ef dbcontext scaffold "%CONFIGSTRINGSECRET%" Microsoft.EntityFrameworkCore.SqlServer ^
-  --project "%PROJECT%" --startup-project "%PROJECT%" --framework "%TARGETFRAMEWORK%" ^
-  --use-database-names --context DataClasses_ugpDataContext ^
-  --namespace AB.ModelMini.UGP.Entity --context-namespace AB.ModelMini.UGP.Entity ^
-  --context-dir Entity\Context --output-dir Entity\Models ^
-  --no-onconfiguring --force
-set EXITCODE=%ERRORLEVEL%
 
 popd
-exit /b %EXITCODE%
+endlocal
+exit /b 0
+
+:failure
+pause
+set "RESULT=%ERRORLEVEL%"
+if "%RESULT%"=="0" set "RESULT=1"
+popd
+endlocal & exit /b %RESULT%
