@@ -27,11 +27,10 @@ namespace AB.ModelMini.UGP
         /// <summary>
         /// Initialize the model
         /// </summary>
-        /// <param name="connectionString"></param>
-        public ABModelMiniUGP(string connectionString)
+        public ABModelMiniUGP()
         {
             Type contextType = typeof(abs_ugpEntitiesContext);
-            object[] contextParameters = new object[] { connectionString };
+            object[] contextParameters = new object[] { };
 
             Initialize(contextType, contextParameters);
         }
