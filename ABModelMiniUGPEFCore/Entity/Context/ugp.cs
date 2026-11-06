@@ -1,19 +1,19 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
-using AB.ModelMini.UGP.Entity.Models;
+using AB.ModelMini.UGP.Model.Entity.Models;
 
 #nullable disable
 
-namespace AB.ModelMini.UGP.Entity.Context
+namespace AB.ModelMini.UGP.Model.Entity.Context
 {
-    public partial class abs_ugpEntitiesContext : DbContext
+    public partial class ugp : DbContext
     {
-        public abs_ugpEntitiesContext()
+        public ugp()
         {
         }
 
-        public abs_ugpEntitiesContext(DbContextOptions<abs_ugpEntitiesContext> options)
+        public ugp(DbContextOptions<ugp> options)
             : base(options)
         {
         }
@@ -32,7 +32,7 @@ namespace AB.ModelMini.UGP.Entity.Context
         {
             if (!optionsBuilder.IsConfigured)
             {
-                optionsBuilder.UseSqlServer(System.Configuration.ConfigurationManager.AppSettings["abs_ugpEntitiesConnectionString"]);
+                optionsBuilder.UseSqlServer(System.Configuration.ConfigurationManager.AppSettings["ugpConnectionString"]);
             }
         }
 

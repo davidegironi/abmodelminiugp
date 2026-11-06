@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="2247a3f1172c4920ade681658f266d47" Name="Diagram1">
+        <EntityTypeShape EntityType="ugpModel.ugp_applications" Width="1.5" PointX="1.5" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ugpModel.ugp_groups" Width="1.5" PointX="0.75" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ugpModel.ugp_groups2groups" Width="1.5" PointX="3" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ugpModel.ugp_modules" Width="1.5" PointX="1.5" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ugpModel.ugp_permissions" Width="1.5" PointX="3.75" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ugpModel.ugp_permissionsmembers" Width="1.5" PointX="6" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="ugpModel.ugp_users" Width="1.5" PointX="0.75" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ugpModel.ugp_users2groups" Width="1.5" PointX="3" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ugpModel.ugp_usersextraattributes" Width="1.5" PointX="3" PointY="13.5" IsExpanded="true" />
+        <AssociationConnector Association="ugpModel.FK_ugp_modules_ugp_applications" ManuallyRouted="false" />
+        <AssociationConnector Association="ugpModel.FK_ugp_groups2groups_ugp_groups" ManuallyRouted="false" />
+        <AssociationConnector Association="ugpModel.FK_ugp_groups2groups_ugp_groups1" ManuallyRouted="false" />
+        <AssociationConnector Association="ugpModel.FK_ugp_permissionsmembers_ugp_groups" ManuallyRouted="false" />
+        <AssociationConnector Association="ugpModel.FK_ugp_users2groups_ugp_groups" ManuallyRouted="false" />
+        <AssociationConnector Association="ugpModel.FK_ugp_permissions_ugp_modules" ManuallyRouted="false" />
+        <AssociationConnector Association="ugpModel.FK_ugp_permissionsmembers_ugp_permissions" ManuallyRouted="false" />
+        <AssociationConnector Association="ugpModel.FK_ugp_permissionsmembers_ugp_users" ManuallyRouted="false" />
+        <AssociationConnector Association="ugpModel.FK_ugp_users2groups_ugp_users" ManuallyRouted="false" />
+        <AssociationConnector Association="ugpModel.FK_ugp_usersextraattributes_ugp_users" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

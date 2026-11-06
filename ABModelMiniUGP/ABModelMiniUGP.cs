@@ -6,8 +6,12 @@
 #endregion
 
 using AB.LinqData.Model;
-using AB.ModelMini.UGP.Entity.Context;
 using System;
+#if NETFRAMEWORK
+using AB.ModelMini.UGP.Model.Entity;
+#else
+using AB.ModelMini.UGP.Model.Entity.Context;
+#endif
 
 namespace AB.ModelMini.UGP
 {
@@ -29,7 +33,7 @@ namespace AB.ModelMini.UGP
         /// </summary>
         public ABModelMiniUGP()
         {
-            Type contextType = typeof(abs_ugpEntitiesContext);
+            Type contextType = typeof(ugpContext);
             object[] contextParameters = new object[] { };
 
             Initialize(contextType, contextParameters);

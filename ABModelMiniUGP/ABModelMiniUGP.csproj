@@ -1,13 +1,14 @@
-﻿<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
+    <NoWarn>$(NoWarn);CS8981</NoWarn>
     <LangVersion>8.0</LangVersion>
     <RootNamespace>AB.ModelMini.UGP</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.1.32306.1</Version>
-    <AssemblyVersion>1.1.32306.1</AssemblyVersion>
-    <FileVersion>1.1.32306.1</FileVersion>
-    <PackageVersion>1.1.32306.1</PackageVersion>
+    <Version>1.1.32306.2</Version>
+    <AssemblyVersion>1.1.32306.2</AssemblyVersion>
+    <FileVersion>1.1.32306.2</FileVersion>
+    <PackageVersion>1.1.32306.2</PackageVersion>
     <AssemblyTitle>ABModelMiniUGP</AssemblyTitle>
     <Title>Mini User Group Permission model</Title>
     <Product>Mini User Group Permission model</Product>
@@ -36,38 +37,39 @@
       <PackagePath>
       </PackagePath>
     </None>
-    <None Include="ABModelMiniUGPEFCore.csproj" />
     <None Include="Resources\Images\ico_mgplib.png">
       <Pack>True</Pack>
       <PackagePath>
       </PackagePath>
     </None>
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32305.1" />
   </ItemGroup>
-  <ItemGroup>
-    <Compile Remove="Entity\**\*.cs" />
-  </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
-    <ProjectReference Include="..\ABModelMiniUGPEFFramework\ABModelMiniUGPEFFramework.csproj" />
+    <PackageReference Include="EntityFramework" Version="6.5.2" />
+    <Compile Include="..\ABModelMiniUGPEFFramework\*.cs" Link="Entity\Framework\%(Filename)%(Extension)" />
+    <EntityDeploy Include="..\ABModelMiniUGPEFFramework\Model_ugp.edmx" Link="Entity\Framework\Model_ugp.edmx">
+      <MetadataArtifactProcessing>EmbedInOutputAssembly</MetadataArtifactProcessing>
+    </EntityDeploy>
+    <None Include="..\ABModelMiniUGPEFFramework\Model_ugp.edmx.diagram" Link="Entity\Framework\Model_ugp.edmx.diagram" />
+    <None Include="..\ABModelMiniUGPEFFramework\Model_ugp.Context.tt" Link="Entity\Framework\Model_ugp.Context.tt" />
+    <None Include="..\ABModelMiniUGPEFFramework\Model_ugp.tt" Link="Entity\Framework\Model_ugp.tt" />
   </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1' Or '$(TargetFramework)' == 'net8.0'">
-    <ProjectReference Include="ABModelMiniUGPEFCore.csproj" />
+  <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1'">
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="5.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="5.0.0">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <Compile Include="..\ABModelMiniUGPEFCore\Entity\**\*.cs" Link="Entity\Core\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
-  <ItemGroup>
-    <None Update="App.Debug.config">
-      <DependentUpon>App.config</DependentUpon>
-    </None>
-    <None Update="App.Release.config">
-      <DependentUpon>App.config</DependentUpon>
-    </None>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.32" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.32">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <Compile Include="..\ABModelMiniUGPEFCore\Entity\**\*.cs" Link="Entity\Core\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
-  <Target Name="ApplyConfigurationConfigFile" AfterTargets="PrepareForBuild" Condition="Exists('App.$(Configuration).config')">
-    <ItemGroup>
-      <AppConfigWithTargetPath Remove="App.config" />
-      <AppConfigWithTargetPath Include="$(IntermediateOutputPath)$(TargetFileName).config">
-        <TargetPath>$(TargetFileName).config</TargetPath>
-      </AppConfigWithTargetPath>
-    </ItemGroup>
-    <TransformXml Source="App.config" Destination="$(IntermediateOutputPath)$(TargetFileName).config" Transform="App.$(Configuration).config" />
-  </Target>
 </Project>

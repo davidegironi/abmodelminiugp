@@ -7,15 +7,15 @@ call config.update-dbmodel-secret.bat
 rem Configuration string
 set CONFIGSTRING=%CONFIGSTRINGSECRET%
 rem Project path
-set PROJECT=..\ABModelMiniUGP.csproj
+set PROJECT=..\ABModelMiniUGPEFCore.csproj
 rem Set the database name
-set DATABASE=abs_ugpEntities
+set DATABASE=ugp
 rem Set the context name
-set CONTEXT=%DATABASE%Context
+set CONTEXT=%DATABASE%
 rem Connectionstring name, as in appSettings App.Config section
 set CONNECTIONSTRINGNAME=%DATABASE%ConnectionString
 rem Additional scaffold parameters
-set SCAFFOLDPARAMS=--no-pluralize --use-database-names --framework netcoreapp3.1
+set SCAFFOLDPARAMS=--no-pluralize --use-database-names
 
 rem Context dir
 set CONTEXTDIR=Entity\Context

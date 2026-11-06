@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 #nullable disable
 
-namespace AB.ModelMini.UGP.Entity.Models
+namespace AB.ModelMini.UGP.Model.Entity.Models
 {
     public partial class ugp_usersextraattributes
     {

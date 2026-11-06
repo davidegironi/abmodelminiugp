@@ -6,7 +6,7 @@ $solutionName = "ABModelMiniUGP"
 $versionMajor = "1"
 $versionMinor = "1"
 $versionBuild = GetVersionBuild
-$versionRevision = "1"
+$versionRevision = "2"
 #build version number
 $version = GetVersion $versionMajor $versionMinor $versionBuild $versionRevision
 
