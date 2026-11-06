@@ -126,8 +126,6 @@ namespace AB.ModelMini.UGP.Model.Entity.Context
             {
                 entity.HasKey(e => e.permissionsmembers_id);
 
-                entity.Property(e => e.permissionsmembers_allowdeny).HasDefaultValueSql("((1))");
-
                 entity.Property(e => e.permissionsmembers_logusername)
                     .HasMaxLength(256)
                     .IsUnicode(false);
