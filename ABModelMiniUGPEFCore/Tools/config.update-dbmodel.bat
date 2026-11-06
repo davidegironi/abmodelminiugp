@@ -11,7 +11,7 @@ set PROJECT=..\ABModelMiniUGPEFCore.csproj
 rem Set the database name
 set DATABASE=ugp
 rem Set the context name
-set CONTEXT=%DATABASE%
+set CONTEXT=%DATABASE%Context
 rem Connectionstring name, as in appSettings App.Config section
 set CONNECTIONSTRINGNAME=%DATABASE%ConnectionString
 rem Additional scaffold parameters

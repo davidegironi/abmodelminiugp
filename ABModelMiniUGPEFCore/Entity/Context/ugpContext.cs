@@ -1,5 +1,7 @@
-using AB.ModelMini.UGP.Model.Entity.Models;
+using System;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata;
+using AB.ModelMini.UGP.Model.Entity.Models;
 
 #nullable disable
 
@@ -30,7 +32,7 @@ namespace AB.ModelMini.UGP.Model.Entity.Context
         {
             if (!optionsBuilder.IsConfigured)
             {
-                optionsBuilder.UseSqlServer(System.Configuration.ConfigurationManager.AppSettings["abs_ugpEntitiesConnectionString"]);
+                optionsBuilder.UseSqlServer(System.Configuration.ConfigurationManager.AppSettings["ugpConnectionString"]);
             }
         }
 
@@ -51,12 +53,12 @@ namespace AB.ModelMini.UGP.Model.Entity.Context
                 entity.HasKey(e => e.groups_id);
 
                 entity.HasIndex(e => e.groups_name)
-#if NETFRAMEWORK
+                #if NETFRAMEWORK
                     .HasName("IDX_ugp_groups_name")
-#else
+                #else
                     .HasDatabaseName("IDX_ugp_groups_name")
-#endif
-
+                #endif
+                    
                     .IsUnique();
 
                 entity.Property(e => e.groups_name)
@@ -154,12 +156,12 @@ namespace AB.ModelMini.UGP.Model.Entity.Context
                 entity.HasKey(e => e.users_id);
 
                 entity.HasIndex(e => e.users_username)
-#if NETFRAMEWORK
+                #if NETFRAMEWORK
                     .HasName("IDX_ugp_users_usersname")
-#else
+                #else
                     .HasDatabaseName("IDX_ugp_users_usersname")
-#endif
-
+                #endif
+                    
                     .IsUnique();
 
                 entity.Property(e => e.users_displayname)
