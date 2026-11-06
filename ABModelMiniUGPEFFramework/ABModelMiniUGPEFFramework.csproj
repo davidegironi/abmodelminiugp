@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>8.0</LangVersion>
+    <RootNamespace>AB.ModelMini.UGP</RootNamespace>
+    <AssemblyName>ABModelMiniUGPEFFramework</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Version>1.1.32306.1</Version>
+    <AssemblyVersion>1.1.32306.1</AssemblyVersion>
+    <FileVersion>1.1.32306.1</FileVersion>
+    <PackageVersion>1.1.32306.1</PackageVersion>
+    <AssemblyTitle>ABModelMiniUGPEFFramework</AssemblyTitle>
+    <Title>Mini User Group Permission model (Entity Framework 6)</Title>
+    <Product>Mini User Group Permission model</Product>
+    <Description>Mini user group permission data model for Entity Framework 6</Description>
+    <Authors>Davide Gironi</Authors>
+    <Company>AvioBrain</Company>
+    <Copyright>Copyright (c) Davide Gironi, 2015</Copyright>
+    <PackageId>AvioBrain.ModelMiniUGP.EFFramework</PackageId>
+    <PackageTags>datamodel;user group;linq;mini;entity framework</PackageTags>
+    <PackageProjectUrl>https://github.com/davidegironi/abmodelminiupg</PackageProjectUrl>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageIcon>ico_mgplib.png</PackageIcon>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\License\LICENSE" Pack="True" PackagePath="" />
+    <None Include="..\README.md" Link="README.md" Pack="True" PackagePath="" />
+    <None Include="..\ABModelMiniUGP\Resources\Images\ico_mgplib.png" Pack="True" PackagePath="" />
+    <PackageReference Include="EntityFramework" Version="6.5.2" />
+    <Reference Include="System.Configuration" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="abs_ugpEntities.edmx">
+      <Generator>None</Generator>
+    </None>
+  </ItemGroup>
+</Project>
