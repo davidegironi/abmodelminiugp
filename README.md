@@ -1,7 +1,7 @@
 About
 ===
 
-**ABDataCacheSQL** is a library to implement a data cache helper over SQL.
+**ABModelMiniUGP** provides a lightweight LINQ data model for users, groups, and permissions.
 
 ## Development
 
