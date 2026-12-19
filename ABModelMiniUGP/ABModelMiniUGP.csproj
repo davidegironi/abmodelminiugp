@@ -4,10 +4,10 @@
     <LangVersion>8.0</LangVersion>
     <RootNamespace>AB.ModelMini.UGP</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.1.32417.2</Version>
-    <AssemblyVersion>1.1.32417.2</AssemblyVersion>
-    <FileVersion>1.1.32417.2</FileVersion>
-    <PackageVersion>1.1.32417.2</PackageVersion>
+    <Version>1.1.32418.2</Version>
+    <AssemblyVersion>1.1.32418.2</AssemblyVersion>
+    <FileVersion>1.1.32418.2</FileVersion>
+    <PackageVersion>1.1.32418.2</PackageVersion>
     <AssemblyTitle>ABModelMiniUGP</AssemblyTitle>
     <Title>Mini User Group Permission model</Title>
     <Product>Mini User Group Permission model</Product>
@@ -15,10 +15,10 @@
     <Authors>Davide Gironi</Authors>
     <Company>AvioBrain</Company>
     <Copyright>Copyright (c) Davide Gironi, 2015</Copyright>
-    <RepositoryUrl>https://github.com/davidegironi/abmodelminiupg</RepositoryUrl>
+    <RepositoryUrl>https://github.com/davidegironi/abmodelminiugp</RepositoryUrl>
     <PackageId>AvioBrain.ModelMiniUGP</PackageId>
     <PackageTags>datamodel, user group, linq, mini</PackageTags>
-    <PackageProjectUrl>https://github.com/davidegironi/abmodelminiupg</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/davidegironi/abmodelminiugp</PackageProjectUrl>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageIcon>ico_mgplib.png</PackageIcon>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
@@ -43,7 +43,7 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32417.1" />
+    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32418.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.Configuration" />

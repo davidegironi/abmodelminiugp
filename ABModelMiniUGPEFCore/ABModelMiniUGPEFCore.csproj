@@ -4,9 +4,9 @@
     <NoWarn>$(NoWarn);CS8981</NoWarn>
     <RootNamespace>AB.ModelMini.UGP.Model</RootNamespace>
     <AssemblyName>ABModelMiniUGPEFCore</AssemblyName>
-    <Version>1.1.32417.2</Version>
-    <AssemblyVersion>1.1.32417.2</AssemblyVersion>
-    <FileVersion>1.1.32417.2</FileVersion>
+    <Version>1.1.32418.2</Version>
+    <AssemblyVersion>1.1.32418.2</AssemblyVersion>
+    <FileVersion>1.1.32418.2</FileVersion>
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1'">
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.1" />
