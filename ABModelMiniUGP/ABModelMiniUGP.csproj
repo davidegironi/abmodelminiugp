@@ -4,10 +4,10 @@
     <LangVersion>8.0</LangVersion>
     <RootNamespace>AB.ModelMini.UGP</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.1.32418.2</Version>
-    <AssemblyVersion>1.1.32418.2</AssemblyVersion>
-    <FileVersion>1.1.32418.2</FileVersion>
-    <PackageVersion>1.1.32418.2</PackageVersion>
+    <Version>1.1.32420.2</Version>
+    <AssemblyVersion>1.1.32420.2</AssemblyVersion>
+    <FileVersion>1.1.32420.2</FileVersion>
+    <PackageVersion>1.1.32420.2</PackageVersion>
     <AssemblyTitle>ABModelMiniUGP</AssemblyTitle>
     <Title>Mini User Group Permission model</Title>
     <Product>Mini User Group Permission model</Product>
@@ -43,7 +43,7 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32418.1" />
+    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32420.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.Configuration" />

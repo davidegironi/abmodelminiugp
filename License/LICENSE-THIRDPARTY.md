@@ -10,10 +10,10 @@ Legacy packages.config projects: ABModelMiniUGPEFFramework.csproj. Only listed d
 
 | Package | Version | Dependency type | Target framework(s) | Project(s) | NuGet license metadata | Review status |
 | --- | --- | --- | --- | --- | --- | --- |
-| AvioBrain.LinqDataModel | 1.2.32418.1 | Direct | net472, net8.0, netcoreapp3.1 | ABModelMiniUGP.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.LinqDataModel | 1.2.32420.1 | Direct | net472, net8.0, netcoreapp3.1 | ABModelMiniUGP.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
 | Azure.Core | 1.25.0 | Transitive | net8.0 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | MIT | NuGet expression; verify package terms |
 | Azure.Identity | 1.7.0 | Transitive | net8.0 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | MIT | NuGet expression; verify package terms |
-| EntityFramework | 6.2.0 | Direct (packages.config) | net472 | ABModelMiniUGPEFFramework.csproj | http://go.microsoft.com/fwlink/?LinkID=262998 | URL only; manual review required |
+| EntityFramework | 6.2.0 | Direct (packages.config) | net472 | ABModelMiniUGPEFFramework.csproj | Not found in local NuGet metadata | Manual review required |
 | EntityFramework | 6.5.2 | Direct | net472 | ABModelMiniUGP.csproj | MIT | NuGet expression; verify package terms |
 | Humanizer.Core | 2.14.1 | Transitive | net8.0 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | MIT | NuGet expression; verify package terms |
 | Humanizer.Core | 2.8.26 | Transitive | netcoreapp3.1 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | MIT | NuGet expression; verify package terms |
@@ -84,7 +84,7 @@ Legacy packages.config projects: ABModelMiniUGPEFFramework.csproj. Only listed d
 | Microsoft.Win32.Registry | 4.7.0 | Transitive | netcoreapp3.1 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Win32.SystemEvents | 6.0.0 | Transitive | netcoreapp3.1 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | MIT | NuGet expression; verify package terms |
 | Mono.TextTemplating | 2.2.1 | Transitive | net8.0 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | MIT | NuGet expression; verify package terms |
-| Newtonsoft.Json | 10.0.1 | Transitive | netcoreapp3.1 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | Not found in local NuGet metadata | Manual review required |
+| Newtonsoft.Json | 10.0.1 | Transitive | netcoreapp3.1 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | https://raw.github.com/JamesNK/Newtonsoft.Json/master/LICENSE.md | URL only; manual review required |
 | runtime.native.System | 4.3.0 | Transitive | netcoreapp3.1 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | http://go.microsoft.com/fwlink/?LinkId=329770 | URL only; manual review required |
 | System.CodeDom | 4.4.0 | Transitive | net8.0 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT | URL only; manual review required |
 | System.Collections.Concurrent | 4.3.0 | Transitive | netcoreapp3.1 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | http://go.microsoft.com/fwlink/?LinkId=329770 | URL only; manual review required |
@@ -153,7 +153,7 @@ Legacy packages.config projects: ABModelMiniUGPEFFramework.csproj. Only listed d
 | System.Runtime.Serialization.Primitives | 4.3.0 | Transitive | netcoreapp3.1 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | http://go.microsoft.com/fwlink/?LinkId=329770 | URL only; manual review required |
 | System.Runtime | 4.3.0 | Transitive | net8.0, netcoreapp3.1 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | http://go.microsoft.com/fwlink/?LinkId=329770 | URL only; manual review required |
 | System.Security.AccessControl | 6.0.0 | Transitive | netcoreapp3.1 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | MIT | NuGet expression; verify package terms |
-| System.Security.Cryptography.Cng | 4.5.0 | Transitive | netcoreapp3.1 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | Not found in local NuGet metadata | Manual review required |
+| System.Security.Cryptography.Cng | 4.5.0 | Transitive | netcoreapp3.1 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT | URL only; manual review required |
 | System.Security.Cryptography.Cng | 5.0.0 | Transitive | net8.0 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | MIT | NuGet expression; verify package terms |
 | System.Security.Cryptography.Primitives | 4.3.0 | Transitive | netcoreapp3.1 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | http://go.microsoft.com/fwlink/?LinkId=329770 | URL only; manual review required |
 | System.Security.Cryptography.ProtectedData | 6.0.0 | Transitive | netcoreapp3.1 | ABModelMiniUGP.csproj, ABModelMiniUGPEFCore.csproj | MIT | NuGet expression; verify package terms |
